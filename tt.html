@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BUNK CALCULATOR</title>
+  <style>
+      :root {
+          --bg: #fff;
+          --text: #333;
+          --muted: #666;
+          --purple: #800080;
+          --green: #4CAF50;
+          --red:   #e74c3c;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body {
+          font-family: 'Segoe UI', sans-serif;
+          background: var(--bg);
+          color: var(--text);
+          line-height: 1.5;
+      }
+      header {
+          background: var(--bg);
+          text-align: center;
+          padding: 1.5rem 1rem;
+          border-bottom: 2px solid var(--purple);
+      }
+      header h1 {
+          font-size: 2rem;
+          color: var(--purple);
+          margin-bottom: 0.5rem;
+      }
+      header p {
+          font-size: 1rem;
+          margin-bottom: 0.25rem;
+      }
+      header p:nth-of-type(1) { color: var(--red); }
+      header p:nth-of-type(2) { color: var(--green); }
+
+      nav {
+          background: var(--bg);
+          display: flex;
+          justify-content: center;
+          flex-wrap: wrap;
+          border-bottom: 1px solid var(--muted);
+          position: sticky;
+          top: 0;
+          z-index: 10;
+      }
+      nav a {
+          color: var(--red);
+          padding: 0.75rem 1rem;
+          text-decoration: none;
+          transition: background 0.3s;
+      }
+      nav a:hover { background: rgba(231, 76, 60, 0.1); }
+
+      .container {
+          max-width: 900px;
+          margin: 2rem auto;
+          padding: 0 1rem;
+      }
+      section + section { margin-top: 3rem; }
+      h2 {
+          text-align: center;
+          margin-bottom: 1rem;
+          color: var(--purple);
+      }
+      .card {
+          background: var(--bg);
+          border-radius: 8px;
+          box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+          padding: 1rem;
+          margin-bottom: 1rem;
+      }
+      .input-row {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 10px;
+          margin-bottom: 1rem;
+      }
+      .input-row input,
+      .input-row textarea {
+          flex: 1 1 150px;
+          padding: 8px;
+          border: 1px solid #ccc;
+          border-radius: 4px;
+          font-size: 1rem;
+      }
+      .btn {
+          background: var(--green);
+          border: none;
+          color: #fff;
+          padding: 10px 18px;
+          border-radius: 4px;
+          cursor: pointer;
+          font-size: 0.95rem;
+          transition: background 0.2s ease;
+          margin-top: 0.5rem;
+      }
+      .btn:hover { background: #388E3C; }
+
+      .semester h3 {
+          margin-bottom: 0.5rem;
+          color: var(--green);
+      }
+      .subject {
+          display: grid;
+          grid-template-columns: 2fr 1fr 1fr;
+          gap: 10px;
+          margin-bottom: 0.5rem;
+      }
+      .subject input { padding: 6px; }
+
+      .calculator {
+          background: #f0f8ff;
+          border-left: 5px solid var(--purple);
+          border-radius: 6px;
+          padding: 1rem;
+      }
+      .calculator label {
+          display: block;
+          color: var(--red);
+          margin-top: 0.5rem;
+      }
+      .calculator input { width: 100%; margin-top: 0.25rem; }
+
+      .result {
+          margin-top: 1rem;
+          font-weight: bold;
+          color: var(--purple);
+      }
+      .output p { margin: 0.25rem 0; }
+      .status { font-weight: bold; margin-left: 0.5rem; }
+      footer {
+          text-align: center;
+          margin: 3rem 0 1rem;
+          color: var(--muted);
+          font-size: 0.9rem;
+      }
+      ul { padding-left: 1.2rem; }
+      ul li { margin-bottom: 0.5rem; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>BUNK CALCULATOR</h1>
+  <p>A website which calculates the ATTENDANCE FOR the students who are not able to or don’t wanna attend the boring lectures of the specific subjects</p>
+  <p>Start calculating. SAVE your time and brains from getting wasted.</p>
+</header>
+
+<nav>
+  <a href="#features">Features</a>
+  <a href="#tracker">Tracker</a>
+  <a href="#calc">Calculate Attendance</a>
+  <a href="#team">Team</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<div class="container">
+
+  <section id="features">
+    <h2>Why Bunk Calculator?</h2>
+    <ul>
+      <li>Dynamic semester & subject bunk tracking</li>
+      <li>Safe-bunk suggestions using 75% rule</li>
+      <li>Weekly bunk-rate overview</li>
+      <li>Standalone attendance calculator</li>
+      <li>SME mode for expert advice</li>
+      <li>Built for AIT Hackathon 2025</li>
+    </ul>
+  </section>
+
+  <section id="tracker">
+    <h2>Semester & Subject Tracker</h2>
+
+    <div class="card">
+      <h3>Student Info</h3>
+      <div class="input-row">
+        <input type="text" id="stu-name"    placeholder="Name">
+        <input type="text" id="stu-roll"    placeholder="Roll No">
+        <input type="text" id="stu-div"     placeholder="Division">
+        <input type="text" id="stu-branch"  placeholder="Branch">
+      </div>
+    </div>
+
+    <div id="semesters"></div>
+    <div style="text-align:center;">
+      <button class="btn" onclick="addSemester()">➕ Add Semester</button>
+    </div>
+    <div style="text-align:center; margin:1rem 0;">
+      <button class="btn" onclick="calculateTracker()">📊 calculate the attendance</button>
+    </div>
+    <div id="tracker-results"></div>
+  </section>
+
+  <section id="calc">
+    <h2>Quick Attendance Calculator</h2>
+    <div class="calculator">
+      <label>Total Classes:</label>
+      <input type="number" id="total" placeholder="e.g. 100">
+      <label>Attended Classes:</label>
+      <input type="number" id="attended" placeholder="e.g. 78">
+      <button class="btn" onclick="calculateAttendance()">Calculate</button>
+      <div class="result" id="calc-result"></div>
+    </div>
+  </section>
+
+  <section id="team">
+    <h2>Code Wizards</h2>
+    <ul>
+      <li><strong>Deep Kansara</strong> (Leader)</li>
+      <li>Haard Baghora</li>
+      <li>Gauransh Sharma</li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <div class="card">
+      <form onsubmit="handleSubmit(event)">
+        <div class="input-row">
+          <input type="text" id="contact-name"  required placeholder="Your Name">
+          <input type="email" id="contact-email" required placeholder="Your Email">
+        </div>
+        <textarea id="contact-msg" rows="4" required placeholder="Your Message"></textarea>
+        <button class="btn" type="submit">Send Message</button>
+        <div class="result" id="contact-result"></div>
+      </form>
+    </div>
+  </section>
+
+</div>
+
+<footer>&copy; 2025 BUNK CALCULATOR | AIT Hackathon</footer>
+
+<script>
+  let semCount = 0;
+
+  function addSemester() {
+    semCount++;
+    const semDiv = document.createElement('div');
+    semDiv.className = 'card semester';
+    semDiv.id = `sem-${semCount}`;
+    semDiv.innerHTML = `
+        <h3>Semester ${semCount}</h3>
+        <div class="input-row">
+          <input type="number" class="weeks" placeholder="Total Weeks" min="1">
+        </div>
+        <div id="subjects-${semCount}"></div>
+        <button class="btn" onclick="addSubject(${semCount})">➕ Add Subject</button>
+      `;
+    document.getElementById('semesters').appendChild(semDiv);
+  }
+
+  function addSubject(semId) {
+    const subDiv = document.createElement('div');
+    subDiv.className = 'subject';
+    subDiv.innerHTML = `
+        <input type="text" class="subj-name" placeholder="Subject Name">
+        <input type="number" class="total" placeholder="Total Classes" min="1">
+        <input type="number" class="attended" placeholder="Attended" min="0">
+      `;
+    document.getElementById(`subjects-${semId}`).appendChild(subDiv);
+  }
+
+  function calculateTracker() {
+    const name   = document.getElementById('stu-name').value.trim();
+    const roll   = document.getElementById('stu-roll').value.trim();
+    const div    = document.getElementById('stu-div').value.trim();
+    const branch = document.getElementById('stu-branch').value.trim();
+
+    let html = `<div class="card"><h3>Student Details</h3><div class="output">
+        <p><strong>Name:</strong> ${name}</p>
+        <p><strong>Roll No:</strong> ${roll}</p>
+        <p><strong>Division:</strong> ${div}</p>
+        <p><strong>Branch:</strong> ${branch}</p>
+      </div></div>`;
+
+    for (let i = 1; i <= semCount; i++) {
+      const semEl = document.getElementById(`sem-${i}`);
+      const weeks = parseInt(semEl.querySelector('.weeks').value, 10);
+      html += `<div class="card"><h3>Semester ${i}</h3><div class="output">`;
+
+      if (!weeks || weeks < 1) {
+        html += `<p style="color:var(--red)">Invalid weeks</p>`;
+      } else {
+        html += `<p><strong>Weeks:</strong> ${weeks}</p>`;
+      }
+
+      semEl.querySelectorAll('.subject').forEach(s => {
+        const nm      = s.querySelector('.subj-name').value.trim();
+        const total   = parseInt(s.querySelector('.total').value, 10);
+        const attend  = parseInt(s.querySelector('.attended').value, 10);
+        if (!nm || !weeks || !total || attend < 0 || attend > total) return;
+
+        const pct      = (attend/total)*100;
+        const bunked   = total - attend;
+        const maxBunks = Math.floor((attend/0.75) - total);
+        const need     = Math.ceil(0.75*total) - attend;
+        let advice     = '';
+
+        if (pct >= 75) {
+          advice = `<span class="status" style="color:var(--green)">
+                        Safe to miss ${maxBunks}
+                      </span>`;
+        } else {
+          advice = `<span class="status" style="color:var(--red)">
+                        Need ${need} more
+                      </span>`;
+        }
+
+        html += `<p><strong>${nm}:</strong> ${pct.toFixed(2)}% (${bunked} bunked) ${advice}</p>`;
+      });
+
+      html += `</div></div>`;
+    }
+
+    document.getElementById('tracker-results').innerHTML = html;
+  }
+
+  function calculateAttendance() {
+    const total    = parseInt(document.getElementById('total').value, 10);
+    const attended = parseInt(document.getElementById('attended').value, 10);
+    const out      = document.getElementById('calc-result');
+
+    if (isNaN(total) || isNaN(attended) || total <= 0 || attended < 0 || attended > total) {
+      out.textContent = "⚠️ Please enter valid numbers.";
+      return;
+    }
+
+    const pct = (attended/total)*100;
+    let msg = `✅ Current: ${pct.toFixed(2)}% — `;
+
+    if (pct >= 75) {
+      const safe = Math.floor((attended/0.75) - total);
+      msg += `Safe to miss ${safe} more.`;
+    } else {
+      const need = Math.ceil(0.75*total) - attended;
+      msg += `Need to attend ${need} more.`;
+    }
+
+    out.textContent = msg;
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const res = document.getElementById('contact-result');
+    res.textContent = "✅ Your message has been submitted.";
+    e.target.reset();
+  }
+</script>
+</body>
+</html>
